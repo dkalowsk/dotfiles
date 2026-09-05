@@ -215,3 +215,13 @@ fi
 if command_exists ag ; then
     alias ag="ag --ignore '*tags'"
 fi
+
+window_compositor=$(loginctl show-session $(loginctl show-user $(whoami) -p Display --value) -p Type --value)
+if [ "${window_compositor}" == "wayland" ]; then
+  # this might be Oracle JAVA specific and may need to be JAVA_TOOL_OPTIONS to be independent
+  #
+  # Only set this value on WAYLAND for now.  Not sure how many other distros still use X11
+  # but on a high dpi display with JAVA+Wayland nothing is legible, so the solution is to
+  # scale it.  This is because JAVA uses the WAYLAND_X11 features or so I read.
+  export _JAVA_OPTIONS="-Dsun.java2d.uiScale=2.0"
+fi
