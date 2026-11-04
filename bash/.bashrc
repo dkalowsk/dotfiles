@@ -40,7 +40,7 @@ path_additions=(
   "${HOME}/Library/Python/3.14/bin"
   "${HOME}/.yarn/bin"
   "${HOME}/go/bin"
-  "${HOME}/opencode/bin"
+  "${HOME}/.opencode/bin"
   "/opt/usr/bin"
   "/opt/bin"
   "/usr/local/sbin"
